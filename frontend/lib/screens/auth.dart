@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import './home.dart';
 
 class LoginPage extends StatefulWidget {
   const LoginPage({super.key});
@@ -113,23 +114,27 @@ class _LoginPageState extends State<LoginPage> {
                         ElevatedButton(
                           onPressed: () {
                             if (_formKey.currentState!.validate()) {
-                              // If validation passes
-                              // print("Email: ${emailController.text}");
-                              // print("Password: ${passwordController.text}");
+                              // If validation passes, navigate to home screen
                               ScaffoldMessenger.of(context).showSnackBar(
                                 const SnackBar(
-                                  content: Text('Processing Data'),
+                                  content: Text('Login successful!'),
+                                  backgroundColor: Colors.green,
                                 ),
                               );
-                              emailController.clear();
-                              passwordController.clear();
+                              
+                              // Navigate to home screen
+                              Navigator.of(context).pushReplacement(
+                                MaterialPageRoute(
+                                  builder: (context) => const Home(),
+                                ),
+                              );
                             }
                           },
                           style: ButtonStyle(
-                            backgroundColor: WidgetStateProperty.all(
+                            backgroundColor: MaterialStateProperty.all(
                               const Color.fromARGB(255, 117, 115, 115),
                             ),
-                            padding: WidgetStateProperty.all(
+                            padding: MaterialStateProperty.all(
                               const EdgeInsets.symmetric(
                                 horizontal: 60,
                                 vertical: 15,
@@ -147,7 +152,14 @@ class _LoginPageState extends State<LoginPage> {
                         ),
                         const SizedBox(height: 10),
                         TextButton(
-                          onPressed: () {},
+                          onPressed: () {
+                            // TODO: Implement forgot password functionality
+                            ScaffoldMessenger.of(context).showSnackBar(
+                              const SnackBar(
+                                content: Text('Forgot password functionality coming soon!'),
+                              ),
+                            );
+                          },
                           child: const Text(
                             "Forgot Password?",
                             style: TextStyle(
